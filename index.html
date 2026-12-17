@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MC Tree Connect | Where Life Grows</title>
+<meta name="description" content="Jobs, school, health and government help for Zambians. Free to use.">
+<style>
+:root{color-scheme:dark;--black:#0c0b08;--gold:#e3b23c;--white:#fff;--card:#1b1913}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--white);font:16px/1.55 system-ui,sans-serif}
+a{color:var(--gold)}
+nav{position:sticky;top:0;background:var(--black);display:flex;gap:18px;overflow-x:auto;white-space:nowrap;padding:14px 18px;border-bottom:1px solid var(--gold)}
+nav a{text-decoration:none}
+nav a[aria-current]{color:var(--white);font-weight:700}
+main,footer{max-width:760px;margin:auto;padding:24px 18px}
+h1{font:700 2.5rem/1.08 Georgia,serif;margin:12px 0}
+h2{font:700 1.8rem Georgia,serif;color:var(--gold)}
+h3{margin:0 0 6px}
+.btn{display:inline-block;width:100%;margin-top:10px;padding:14px;border:1px solid var(--gold);border-radius:8px;background:var(--gold);color:var(--black);font:700 1rem system-ui;text-align:center;text-decoration:none;cursor:pointer}
+.alt{background:none;color:var(--gold)}
+.item{background:var(--card);border-left:4px solid var(--gold);padding:16px;margin:14px 0;border-radius:6px}
+.photo{width:100%;height:190px;object-fit:cover;border-radius:8px;display:block;margin:14px 0}
+.note{border:1px dashed var(--gold);padding:12px;border-radius:8px}
+section{display:none}
+section.on{display:block}
+</style>
+</head>
+<body>
+<nav>
+<a href="#home">Home</a><a href="#jobs">Jobs</a><a href="#school">School</a><a href="#health">Health</a><a href="#government">Government</a><a href="#about">About</a><a href="#contact">Contact</a><a href="account.html">Account</a>
+</nav>
+<main>
+<section id="home">
+<p>MC Tree Connect 🇿🇲 Where Life Grows</p>
+<h1>Free Internet For Important Things</h1>
+<p>No one should miss a job, fail an exam or struggle to find a clinic because they have no bundles.</p>
+<p class="note">That is our goal. The site is free to use, but mobile data charges still apply until a network sponsors them.</p>
+<a class="btn" href="#jobs">Find Jobs</a><a class="btn" href="#school">Study Free</a><a class="btn alt" href="#health">Find Clinic</a><a class="btn alt" href="#government">Government</a>
+<img class="photo" src="students.jpg" alt="Zambian students" onerror="this.remove()">
+<img class="photo" src="jobseekers.jpg" alt="Zambian job seekers" onerror="this.remove()">
+<img class="photo" src="mothers.jpg" alt="Zambian mothers" onerror="this.remove()">
+<h2>Do you say YES?</h2>
+<p>If you want this for Zambia, share it with a friend.</p>
+<a class="btn" id="share" target="_blank" rel="noopener">Say YES and share on WhatsApp</a>
+</section>
+
+<section id="jobs">
+<h2>Jobs</h2>
+<p class="note">These are examples, not real vacancies. Never pay anyone to get a job.</p>
+<div class="item"><h3>Shop Assistant, Lusaka</h3><p>K2,500 (sample)</p><button class="btn soon">Apply Free</button></div>
+<div class="item"><h3>Teacher Assistant, Kitwe</h3><p>Sample listing</p><button class="btn soon">Apply Free</button></div>
+<div class="item"><h3>Driver, Ndola</h3><p>Sample listing</p><button class="btn soon">Apply Free</button></div>
+</section>
+
+<section id="school">
+<h2>Grade 12 study</h2>
+<div class="item"><h3>Maths past papers</h3><button class="btn soon">Study Free</button></div>
+<div class="item"><h3>English</h3><button class="btn soon">Study Free</button></div>
+<div class="item"><h3>Science</h3><button class="btn soon">Study Free</button></div>
+</section>
+
+<section id="health">
+<h2>Health</h2>
+<div class="item"><h3>Find the nearest clinic</h3><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/clinic+near+me">Open map</a></div>
+<div class="item"><h3>Child health</h3><p>Take a child to a clinic immediately if they cannot drink or breastfeed, have fits, struggle to breathe or are very hard to wake.</p></div>
+<div class="item"><h3>First aid</h3><p><b>Burn:</b> cool under clean running water for 20 minutes.<br><b>Heavy bleeding:</b> press firmly with a clean cloth and get help.<br><b>Serious injury or collapse:</b> get emergency help at once.</p></div>
+</section>
+
+<section id="government">
+<h2>Government services</h2>
+<p class="note">We are not a government website. Confirm fees and dates at the official office.</p>
+<div class="item"><h3>NRC</h3><p>Registration and replacement guide coming soon.</p></div>
+<div class="item"><h3>Passport</h3><p>Application guide coming soon.</p></div>
+<div class="item"><h3>ECZ results</h3><p>Official results link coming soon.</p></div>
+<div class="item"><h3>Bursary and CDF</h3><p>How to apply, coming soon. Ask at your constituency office.</p></div>
+</section>
+
+<section id="about">
+<h2>My story</h2>
+<img class="photo" style="height:320px" src="founder.jpg" alt="Mwaba Chileshe" onerror="this.outerHTML='<p class=note>Founder photo coming soon</p>'">
+<p>I am Mwaba Chileshe, 19, from Lusaka, Zambia. I saw my friends miss jobs, students fail exams, and mothers struggle to find clinics, all because of bundles. I built MC Tree Connect to fix that.</p>
+<h2>Our mission</h2>
+<p>MC Tree Connect by MC Tree Group ZM is a social business, built to help Zambia and earn fairly. Users never pay us.</p>
+<h3>How we plan to earn</h3>
+<ul><li>Sponsored data partnerships with MTN, Airtel and Zamtel (not yet agreed)</li><li>Companies paying to post jobs</li><li>Small adverts from trusted brands</li></ul>
+<div class="item"><h3>Help us grow</h3><p>We started with K0, a phone and a vision. We are looking for K5,000 to K10,000 to build the full app.</p><a class="btn" href="#contact">Partner with us</a></div>
+</section>
+
+<section id="contact">
+<h2>Follow us</h2>
+<a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/search/top?q=MC%20Tree%20Group%20ZM">Facebook: MC Tree Group ZM</a>
+<a class="btn alt" target="_blank" rel="noopener" href="https://www.instagram.com/mctreeconnect">Instagram</a>
+<a class="btn alt" target="_blank" rel="noopener" href="https://www.tiktok.com/@mctreeconnect">TikTok</a>
+<a class="btn alt" target="_blank" rel="noopener" href="https://www.youtube.com/@mctreeconnect">YouTube</a>
+</section>
+</main>
+<footer>MC Tree Connect by MC Tree Group ZM 🇿🇲</footer>
+<script>
+function show(){
+  const id = document.getElementById(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === id));
+  document.querySelectorAll("nav a").forEach(a => a.hash === "#" + id ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  scrollTo(0,0);
+}
+addEventListener("hashchange", show); show();
+document.querySelectorAll(".soon").forEach(b => b.onclick = () => { b.textContent = "Coming soon"; b.disabled = true; });
+document.getElementById("share").href = "https://wa.me/?text=" + encodeURIComponent("YES, I support MC Tree Connect 🇿🇲 " + location.href.split("#")[0]);
+</script>
+</body>
+</html>

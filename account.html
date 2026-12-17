@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account | MC Tree Connect</title>
+<style>
+  :root{color-scheme:dark;--leaf:#e3b23c;--bg:#0c0b08;--card:#1b1913;--text:#fff;--copper:#e3b23c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+  header{background:var(--bg);color:var(--leaf);padding:28px 20px;border-bottom:6px solid var(--copper)}
+  header a{color:var(--leaf)}
+  h1{margin:12px 0 0;font-size:1.7rem}
+  main{max-width:420px;margin:24px auto;padding:20px;background:var(--card);border-radius:12px}
+  label{display:block;margin:12px 0 4px;font-weight:600}
+  input,button{width:100%;padding:13px;font:inherit;border-radius:8px;border:1px solid var(--leaf)}
+  button{margin-top:12px;background:var(--card);color:var(--leaf);font-weight:600;cursor:pointer}
+  button.primary{background:var(--leaf);color:var(--bg);border-color:var(--leaf)}
+  button:disabled{opacity:.6}
+  #message{min-height:1.5em;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">Back to home</a>
+  <h1>MC Tree Connect 🇿🇲</h1>
+</header>
+<main>
+  <p id="message" role="status">Loading…</p>
+
+  <section id="signedOut">
+    <button id="google" disabled>Continue with Google</button>
+    <form id="form">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required>
+      <label for="password">Password (at least 6 characters)</label>
+      <input id="password" type="password" minlength="6" autocomplete="current-password" required>
+      <button class="primary" name="login" disabled>Log in</button>
+      <button name="signup" disabled>Create account</button>
+    </form>
+    <button id="reset" disabled>Forgot password?</button>
+  </section>
+
+  <section id="signedIn" hidden>
+    <p id="who"></p>
+    <button id="logout">Log out</button>
+  </section>
+</main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup,
+    createUserWithEmailAndPassword, signInWithEmailAndPassword,
+    sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+  const auth = getAuth(initializeApp({
+    apiKey: "AIzaSyBDogdEdayrJyWC1ucE4EAf3F8VlRWcTQ8",
+    authDomain: "mc-tree-connect.firebaseapp.com",
+    projectId: "mc-tree-connect",
+    storageBucket: "mc-tree-connect.firebasestorage.app",
+    messagingSenderId: "146784477815",
+    appId: "1:146784477815:web:f8ae2e6e7c8b420ba05c72"
+  }));
+
+  const $ = id => document.getElementById(id);
+  const say = text => $("message").textContent = text;
+  const errors = {
+    "auth/email-already-in-use": "That email already has an account. Tap Log in.",
+    "auth/invalid-credential": "Wrong email or password. Try again or reset your password.",
+    "auth/invalid-email": "Enter a valid email address.",
+    "auth/weak-password": "Use a password with at least 6 characters.",
+    "auth/popup-blocked": "Allow pop-ups for this site, then try again.",
+    "auth/popup-closed-by-user": "Google sign-in was closed. Tap the button to try again.",
+    "auth/network-request-failed": "No connection. Check your internet and try again.",
+    "auth/unauthorized-domain": "This web address is not yet authorised in Firebase."
+  };
+  async function run(action, done = "") {
+    say("Please wait…");
+    try { await action(); say(done); }
+    catch (e) { say(errors[e.code] || "Something went wrong (" + e.code + ")."); }
+  }
+
+  $("google").onclick = () => run(() => signInWithPopup(auth, new GoogleAuthProvider()));
+  $("form").onsubmit = e => {
+    e.preventDefault();
+    const make = e.submitter && e.submitter.name === "signup";
+    const fn = make ? createUserWithEmailAndPassword : signInWithEmailAndPassword;
+    run(() => fn(auth, $("email").value.trim(), $("password").value));
+  };
+  $("reset").onclick = () => {
+    const email = $("email").value.trim();
+    if (!email) return say("Type your email above first.");
+    run(() => sendPasswordResetEmail(auth, email),
+      "If that email has an account, a reset link is on its way. Check spam too.");
+  };
+  $("logout").onclick = () => run(() => signOut(auth), "You have logged out.");
+
+  document.querySelectorAll("button").forEach(b => b.disabled = false);
+  say("");
+  onAuthStateChanged(auth, user => {
+    $("signedOut").hidden = !!user;
+    $("signedIn").hidden = !user;
+    $("who").textContent = user ? "You are logged in as " + user.email : "";
+    if (user) $("form").reset();
+  });
+</script>
+</body>
+</html>
