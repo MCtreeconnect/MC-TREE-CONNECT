@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<meta name="theme-color" content="#0c0b08">
 <title>MC Tree Connect | Where Life Grows</title>
 <meta name="description" content="Jobs, school, health and government help for Zambians. Free to use.">
 <style>
@@ -42,7 +45,9 @@ section.on{display:block}
 <img class="photo" src="mothers.jpg" alt="Zambian mothers" onerror="this.remove()">
 <h2>Do you say YES?</h2>
 <p>If you want this for Zambia, share it with a friend.</p>
-<a class="btn" id="share" target="_blank" rel="noopener">Say YES and share on WhatsApp</a>
+<p id="count" role="status">Loading YES count…</p>
+<div style="height:24px;background:#1b1913;border:1px solid #e3b23c;border-radius:12px;overflow:hidden"><div id="bar" style="height:100%;width:0;background:#e3b23c;transition:width 1.5s ease"></div></div>
+<a class="btn" href="account.html">Count my YES</a><a class="btn alt" id="share" target="_blank" rel="noopener">Share on WhatsApp</a>
 </section>
 
 <section id="jobs">
@@ -106,6 +111,17 @@ function show(){
 addEventListener("hashchange", show); show();
 document.querySelectorAll(".soon").forEach(b => b.onclick = () => { b.textContent = "Coming soon"; b.disabled = true; });
 document.getElementById("share").href = "https://wa.me/?text=" + encodeURIComponent("YES, I support MC Tree Connect 🇿🇲 " + location.href.split("#")[0]);
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const db = getFirestore(initializeApp({ apiKey: "AIzaSyBDogdEdayrJyWC1ucE4EAf3F8VlRWcTQ8", projectId: "mc-tree-connect", appId: "1:146784477815:web:f8ae2e6e7c8b420ba05c72" }));
+const text = document.getElementById("count");
+onSnapshot(collection(db, "yes"), snap => {
+  const n = snap.size;
+  document.getElementById("bar").style.width = Math.min(n / 20, 1) * 100 + "%";
+  text.textContent = n >= 20 ? "Goal reached: " + n + " said YES!" : n + " of 20 have said YES";
+}, () => { text.textContent = "YES count unavailable right now"; });
 </script>
 </body>
 </html>
